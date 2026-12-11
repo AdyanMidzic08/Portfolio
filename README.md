@@ -12,7 +12,9 @@ My personal portfolio website: who I am, what I've built and how to reach me.
 
 **[View the live site →](https://adyanmidzic08.github.io/Portfolio/)**
 
-![Portfolio screenshot](public/assets/projects/portfolio.webp)
+<img src="docs/screenshots/hero-dark.webp" alt="Hero section in dark mode" width="49%"> <img src="docs/screenshots/hero-light.webp" alt="Hero section in light mode" width="49%">
+
+<img src="docs/screenshots/work-dark.webp" alt="Selected work section with project cards" width="98%">
 
 </div>
 
@@ -29,11 +31,12 @@ My personal portfolio website: who I am, what I've built and how to reach me.
 ## Features
 
 - **Interactive 3D hero**: a point-cloud wave rendered with Three.js and custom GLSL shaders that reacts to the mouse.
-- **Live GitHub projects**: the "Selected work" section loads my repositories from the GitHub API, with a built-in fallback list if the API is unreachable or rate-limited.
+- **Live GitHub projects**: the "Selected work" section loads my repositories from the GitHub API, with a built-in fallback list if the API is unreachable or rate-limited. Every card has an image or a language cover and shows the full tech stack.
 - **English and German**: the language follows the visitor's browser and can be switched at any time.
+- **Lelouch theme**: the look of my GitHub profile README, with plate frames, chess strips, gold corners and rook marks. Crimson on dark, Geass violet on light.
 - **Dark mode**: follows the system setting, can be toggled, and the choice is remembered.
 - **Downloadable CV** in both languages (PDF).
-- **Polished motion**: smooth scrolling, animated text, magnetic buttons and a custom cursor.
+- **Polished motion**: smooth scrolling, animated text, plates that draw themselves in, a hero scan line, magnetic buttons, a custom cursor and a looping chess mate in the footer. Looping animations stop when reduced motion is on.
 - **Lightweight on weak devices**: phones with little memory or few cores, and visitors with data saver on, get a still image instead of WebGL.
 - **Privacy-friendly**: no cookies, no tracking, with a legal notice and privacy text in the footer.
 
@@ -77,9 +80,10 @@ The dev server prints a local URL (usually `http://localhost:5173/Portfolio/`).
 ├── public/
 │   ├── assets/          # Profile photo, hero fallback image, project images
 │   └── cv/              # CV as PDF (en.pdf, de.pdf)
+├── docs/screenshots/    # Images for this README
 ├── src/
 │   ├── components/      # Page sections (Hero, About, Work, Experience, Cv, Contact)
-│   │                    # and effects (Field, Cursor, Magnetic, Marquee, Loader)
+│   │                    # and effects (Field, Plate, ChessMate, Cursor, Magnetic, Marquee, Loader)
 │   ├── data.ts          # All content: texts in EN/DE, tech stack, project settings
 │   ├── lib.ts           # Hooks and helpers (GitHub API, language, theme, scrolling)
 │   ├── ui.ts            # Shared button and style classes
@@ -94,6 +98,7 @@ Almost all content lives in [`src/data.ts`](src/data.ts):
 - `USER`: the GitHub username whose repositories are shown.
 - `TECH`: the tech stack with its icons.
 - `HIDDEN_REPOS` and `MAX_PROJECTS`: which repositories to hide and how many to show.
+- `SWAP`: show one repository in another one's place in the list.
 - `SHOTS` and `STACKS`: the image and full tech stack for each project card.
 - `FALLBACK_REPOS`: projects shown when the GitHub API can't be reached.
 - `en` / `de`: every text on the page in both languages.
