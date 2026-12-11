@@ -17,14 +17,14 @@ const vertexShader = /* glsl */ `
     gl_Position = projectionMatrix * mv;
   }`
 
-// Colors from the CV: pale tint up to the crimson accent #B20337. On dark: deep crimson up to a bright pink.
+// Lelouch palette: pale lavender up to crimson on light; royal purple up to crimson #E0173C on dark.
 const fragmentShader = /* glsl */ `
   uniform float dark;
   varying float h; varying float fade;
   void main() {
     if (length(gl_PointCoord - .5) > .5) discard;
-    vec3 low = mix(vec3(.91, .66, .74), vec3(.36, .03, .13), dark);
-    vec3 high = mix(vec3(.7, .012, .216), vec3(1., .36, .52), dark);
+    vec3 low = mix(vec3(.8, .72, .9), vec3(.2, .12, .35), dark);
+    vec3 high = mix(vec3(.78, .06, .18), vec3(.88, .09, .24), dark);
     gl_FragColor = vec4(mix(low, high, h), fade * (.35 + h * .65));
   }`
 

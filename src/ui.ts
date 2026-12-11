@@ -9,5 +9,5 @@ const big = 'px-[30px] py-[17px] text-[18px]'
 
 export const primaryButton = `${button} ${small} border-accent bg-accent text-white hover:border-ink hover:bg-ink hover:text-surface`
 export const ghostButton = `${button} ${small} border-ink bg-surface/70 text-ink backdrop-blur-[8px] hover:bg-ink hover:text-surface`
-export const contactButton = `${button} ${big} border-night bg-night text-white hover:border-white hover:bg-white hover:text-night`
+export const contactButton = `${button} ${big} border-gold bg-gold text-night hover:border-white hover:bg-white`
 export const contactGhostButton = `${button} ${big} border-white/70 bg-transparent text-white hover:bg-white hover:text-night`

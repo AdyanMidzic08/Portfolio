@@ -4,17 +4,19 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Colors taken from the CV PDF */
+/* Lelouch palette from the GitHub profile README: royal purple, black, gold trim, crimson accent */
 @theme {
-  --color-ink: #0a0a0a;
-  --color-night: #0a0a0a; /* stays dark in both themes, for use on the crimson footer */
-  --color-surface: #fff;
-  --color-body: #3f4752;
-  --color-muted: #5f6875;
-  --color-panel: #f5f8fa;
-  --color-accent: #b20337; /* fills, paired with white text */
-  --color-accent-text: #b20337; /* text, icons and outlines on the page background */
-  --color-line: rgba(10, 10, 10, .13);
+  --color-ink: #0c0912;
+  --color-night: #0c0912; /* stays dark in both themes, for use on the crimson footer */
+  --color-surface: #f7f4fb;
+  --color-body: #3b3150;
+  --color-muted: #5e5375;
+  --color-panel: #ece6f4;
+  --color-accent: #c8102e; /* fills, paired with white text */
+  --color-accent-text: #c8102e; /* text, icons and outlines on the page background */
+  --color-royal: #5b3a8c;
+  --color-gold: #d4af37; /* decoration only: too light for text on the light theme */
+  --color-line: rgba(91, 58, 140, .2);
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --spacing-gut: clamp(20px, 4vw, 64px);
@@ -22,21 +24,22 @@
   --animate-ring: ring 2s infinite;
 
   @keyframes ring {
-    from { box-shadow: 0 0 0 0 rgba(178, 3, 55, .6); }
-    to { box-shadow: 0 0 0 10px rgba(178, 3, 55, 0); }
+    from { box-shadow: 0 0 0 0 rgba(224, 23, 60, .6); }
+    to { box-shadow: 0 0 0 10px rgba(224, 23, 60, 0); }
   }
 }
 
 @layer base {
   html.dark {
     color-scheme: dark;
-    --color-ink: #f2f3f5;
-    --color-surface: #0e0f12;
-    --color-body: #b9c0cb;
-    --color-muted: #939ca9;
-    --color-panel: #16181d;
-    --color-accent-text: #ff5c85;
-    --color-line: rgba(255, 255, 255, .15);
+    --color-ink: #efe9f7;
+    --color-surface: #0c0912;
+    --color-body: #c3b8d8;
+    --color-muted: #9c90b8;
+    --color-panel: #15101f;
+    --color-accent: #e0173c;
+    --color-accent-text: #ff4d6d;
+    --color-line: rgba(142, 91, 214, .28);
   }
   html { line-height: normal; background: var(--color-surface); color: var(--color-ink); font-family: var(--font-display); -webkit-font-smoothing: antialiased; }
   html.lenis, html.lenis body { height: auto; }
@@ -48,4 +51,21 @@
   html.custom-cursor iframe { pointer-events: none; }
   :focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 3px; }
   ::selection { background: var(--color-accent); color: var(--color-white); }
+}
+
+/* Gold corner brackets, like the plates in the profile README */
+@utility corners {
+  background-image:
+    linear-gradient(var(--color-gold), var(--color-gold)), linear-gradient(var(--color-gold), var(--color-gold)),
+    linear-gradient(var(--color-gold), var(--color-gold)), linear-gradient(var(--color-gold), var(--color-gold)),
+    linear-gradient(var(--color-gold), var(--color-gold)), linear-gradient(var(--color-gold), var(--color-gold)),
+    linear-gradient(var(--color-gold), var(--color-gold)), linear-gradient(var(--color-gold), var(--color-gold));
+  background-size: 22px 2px, 2px 22px;
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Chessboard strip */
+@utility chess {
+  background: repeating-conic-gradient(var(--color-royal) 0 25%, transparent 0 50%) 0 0 / 10px 10px;
 }
