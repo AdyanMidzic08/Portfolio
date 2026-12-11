@@ -64,8 +64,8 @@ export default function Cursor() {
       {TRAIL.map((dot) => <TrailDot key={dot.size} x={x} y={y} {...dot} />)}
       <motion.i className="fixed top-0 left-0" style={{ x: rx, y: ry }}>
         <motion.i
-          className={`${center} block size-9 border-[1.5px] border-current`}
-          animate={{ scale: pressed ? 0.75 : active ? 1.6 : 1, backgroundColor: active ? 'rgba(224,23,60,.1)' : 'rgba(224,23,60,0)' }}
+          className={`${center} block size-9 border-[1.5px] border-current transition-colors duration-200 ${active ? 'bg-accent/10' : 'bg-transparent'}`}
+          animate={{ scale: pressed ? 0.75 : active ? 1.6 : 1 }}
           transition={{ type: 'spring', stiffness: 400, damping: 26 }}
         />
       </motion.i>

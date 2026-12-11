@@ -12,8 +12,9 @@
   --color-body: #3b3150;
   --color-muted: #5e5375;
   --color-panel: #ece6f4;
-  --color-accent: #c8102e; /* fills, paired with white text */
-  --color-accent-text: #c8102e; /* text, icons and outlines on the page background */
+  --color-accent: #6c3cb4; /* fills, paired with white text: Geass violet on light, crimson on dark */
+  --color-accent-text: #6c3cb4; /* text, icons and outlines on the page background */
+  --color-crimson: #e0173c; /* fixed, for the footer gradient in both themes */
   --color-royal: #5b3a8c;
   --color-gold: #d4af37; /* decoration only: too light for text on the light theme */
   --color-line: rgba(91, 58, 140, .2);
@@ -24,8 +25,8 @@
   --animate-ring: ring 2s infinite;
 
   @keyframes ring {
-    from { box-shadow: 0 0 0 0 rgba(224, 23, 60, .6); }
-    to { box-shadow: 0 0 0 10px rgba(224, 23, 60, 0); }
+    from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent); }
+    to { box-shadow: 0 0 0 10px transparent; }
   }
 }
 

@@ -22,7 +22,7 @@ export default function Contact() {
     }
   }
   return (
-    <footer id="contact" className="relative flex min-h-svh flex-col justify-end gap-6 overflow-hidden bg-[linear-gradient(160deg,var(--color-accent),var(--color-royal)_55%,var(--color-night))] px-gut pt-[110px] pb-[34px] text-white [&_:focus-visible]:outline-white" ref={ref}>
+    <footer id="contact" className="relative flex min-h-svh flex-col justify-end gap-6 overflow-hidden bg-[linear-gradient(160deg,var(--color-crimson),var(--color-royal)_55%,var(--color-night))] px-gut pt-[110px] pb-[34px] text-white [&_:focus-visible]:outline-white" ref={ref}>
       <i className="chess absolute inset-x-0 top-0 h-2.5 opacity-60" aria-hidden />
       <motion.h2 className="origin-bottom-left text-[clamp(66px,15.4vw,270px)] leading-[.84] font-extrabold tracking-[-.055em]" style={{ scale }}>{t.contactTitle[0]}<br />{t.contactTitle[1]}</motion.h2>
       <div className="flex items-end justify-between gap-10">
