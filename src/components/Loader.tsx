@@ -10,12 +10,12 @@ export default function Loader({ onDone }: { onDone: () => void }) {
   }, [onDone])
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-end justify-between bg-accent p-gut text-[clamp(22px,3vw,40px)] font-bold text-white"
+      className="fixed inset-0 z-50 flex items-end justify-between corners bg-night bg-origin-content p-gut text-[clamp(22px,3vw,40px)] font-bold text-white"
       exit={{ y: '-100%' }}
       transition={{ duration: 0.8, ease }}
     >
       <span>Adyan Midzic</span>
-      <b className="text-[clamp(90px,22vw,320px)] leading-[.8] font-extrabold tracking-[-.05em] tabular-nums">{n}</b>
+      <b className="text-[clamp(90px,22vw,320px)] leading-[.8] font-extrabold tracking-[-.05em] text-accent tabular-nums">{n}</b>
     </motion.div>
   )
 }

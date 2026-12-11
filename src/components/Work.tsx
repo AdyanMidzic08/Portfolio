@@ -49,7 +49,7 @@ function Card({ repo, i, wide }: { repo: Repo; i: number; wide: boolean }) {
   const stack = STACKS[repo.name] ?? (repo.language ? [repo.language] : [])
   return (
     <motion.div
-      className={`group relative flex flex-col gap-2.5 rounded-[20px] border border-line bg-surface p-[22px] transition-[border-color,box-shadow] duration-250 hover:border-accent hover:shadow-[0_18px_50px_rgba(178,3,55,.13)] ${wide ? 'h-[min(68vh,560px)] w-[clamp(330px,30vw,450px)]' : 'w-full'}`}
+      className={`group relative flex flex-col gap-2.5 corners border border-line bg-surface p-[22px] transition-[border-color,box-shadow] duration-250 hover:border-accent hover:shadow-[0_18px_50px_rgba(224,23,60,.18)] ${wide ? 'h-[min(68vh,560px)] w-[clamp(330px,30vw,450px)]' : 'w-full'}`}
       style={{ rotateX, rotateY, transformPerspective: 1100 }}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect()
