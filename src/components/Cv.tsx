@@ -1,11 +1,13 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ease, useLang } from '../lib'
 import { eyebrow, primaryButton, section } from '../ui'
+import Plate from './Plate'
 
 export default function Cv() {
   const { lang, setLang, t } = useLang()
   return (
-    <section id="cv" className={`${section} bg-panel`}>
+    <section id="cv" className={`${section} relative bg-panel`}>
+      <Plate label={t.cv} bg="bg-panel" />
       <h2 className={eyebrow}>{t.cv}</h2>
       <div className="grid grid-cols-1 items-start gap-[clamp(28px,5vw,70px)] md:grid-cols-[1fr_minmax(0,620px)]">
         <div className="flex flex-col gap-7 md:sticky md:top-[100px]">

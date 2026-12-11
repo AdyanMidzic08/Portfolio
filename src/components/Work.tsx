@@ -1,36 +1,25 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
-import { FALLBACK_REPOS, HIDDEN_REPOS, MAX_PROJECTS, SHOTS, STACKS, TECH, USER } from '../data'
-import { ago, useLang, type Repo } from '../lib'
+import { FALLBACK_REPOS, HIDDEN_REPOS, MAX_PROJECTS, SHOTS, STACKS, SWAP, TECH, USER } from '../data'
+import { ease, useLang, type Repo } from '../lib'
 import { eyebrow, section } from '../ui'
+import Plate from './Plate'
 
-// Real repo data from the GitHub API, shown as a small JSON response.
+// Project image, or for repos without one a cover drawn like the plates in the GitHub profile README.
 function RepoPreview({ repo, wide }: { repo: Repo; wide: boolean }) {
-  const { lang } = useLang()
+  const size = wide ? 'flex-1' : 'h-40 flex-none'
   const shot = SHOTS[repo.name]
   if (shot) {
-    return <img className={`mb-2 min-h-[110px] w-full overflow-hidden rounded-xl border border-line object-cover object-top ${wide ? 'flex-1' : 'h-40 flex-none'}`} src={`${import.meta.env.BASE_URL}${shot}`} alt="" width={800} height={600} loading="lazy" />
+    return <img className={`mb-2 min-h-[110px] w-full overflow-hidden border border-line object-cover object-top ${size}`} src={`${import.meta.env.BASE_URL}${shot}`} alt="" width={800} height={600} loading="lazy" />
   }
-  const lines = [
-    '{',
-    `  "language": "${repo.language ?? 'n/a'}"${repo.pushed_at ? ',' : ''}`,
-    ...(repo.pushed_at ? [`  "updated": "${ago(repo.pushed_at, lang)}"`] : []),
-    '}',
-  ]
+  const lang = STACKS[repo.name]?.[0] ?? repo.language
+  const Icon = lang ? TECH[lang] : undefined
   return (
-    <div className={`mb-2 flex min-h-[110px] flex-col justify-center gap-1.5 overflow-hidden rounded-xl border border-line bg-panel p-4 ${wide ? 'flex-1' : 'h-40 flex-none'}`} aria-hidden>
-      {lines.map((l, i) => (
-        <motion.code
-          className="font-mono text-[clamp(12px,1vw,14.5px)] whitespace-pre text-accent-text [font-variant-ligatures:none]"
-          key={i}
-          initial={{ opacity: 0, x: -12 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.12, duration: 0.5 }}
-        >
-          {l}
-        </motion.code>
-      ))}
+    <div className={`relative mb-2 flex min-h-[110px] flex-col items-center justify-center gap-3 overflow-hidden border border-line bg-night text-[#efe9f7] ${size}`} aria-hidden>
+      <i className="chess absolute inset-x-0 top-0 h-2.5 opacity-70" />
+      <i className="corners absolute inset-4 bg-transparent" />
+      {Icon ? <Icon className="text-[clamp(56px,6vw,96px)] text-[#e0173c]" /> : <span className="text-[clamp(56px,6vw,96px)] leading-none text-[#e0173c]">♜</span>}
+      <span className="font-mono text-[12px] tracking-[.25em] text-gold uppercase">{lang ?? repo.name}</span>
     </div>
   )
 }
@@ -49,8 +38,12 @@ function Card({ repo, i, wide }: { repo: Repo; i: number; wide: boolean }) {
   const stack = STACKS[repo.name] ?? (repo.language ? [repo.language] : [])
   return (
     <motion.div
-      className={`group relative flex flex-col gap-2.5 corners border border-line bg-surface p-[22px] transition-[border-color,box-shadow] duration-250 hover:border-accent hover:shadow-[0_18px_50px_rgba(224,23,60,.18)] ${wide ? 'h-[min(68vh,560px)] w-[clamp(330px,30vw,450px)]' : 'w-full'}`}
+      className={`group relative flex flex-col gap-2.5 corners border border-line bg-surface p-[22px] transition-[border-color,box-shadow] duration-250 hover:border-accent hover:shadow-[0_18px_50px_color-mix(in_srgb,var(--color-accent)_18%,transparent)] ${wide ? 'h-[min(68vh,560px)] w-[clamp(330px,30vw,450px)]' : 'w-full'}`}
       style={{ rotateX, rotateY, transformPerspective: 1100 }}
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-5%' }}
+      transition={{ duration: 0.8, ease, delay: (i % 3) * 0.1 }}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect()
         mx.set((e.clientX - r.left) / r.width)
@@ -88,17 +81,21 @@ export default function Work({ repos, horizontal }: { repos: Repo[]; horizontal:
   }, [horizontal])
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const x = useTransform(scrollYProgress, [0, 1], [0, -dist])
-  const cards = (repos.length ? repos : FALLBACK_REPOS)
+  const all: Repo[] = repos.length ? repos : FALLBACK_REPOS
+  const swapped = all.map((r) => all.find((o) => o.name === SWAP[r.name]) ?? r)
+  const cards = swapped
+    .filter((r, i) => swapped.findIndex((o) => o.name === r.name) === i)
     .map((r) => ({ ...r, description: t.projects[r.name] ?? r.description }))
     .filter((r) => !r.fork && r.description && !HIDDEN_REPOS.includes(r.name))
     .slice(0, MAX_PROJECTS)
     .map((r, i) => <Card key={r.name} repo={r} i={i} wide={horizontal} />)
   if (!horizontal) {
-    return <section id="work" className={`${section} bg-panel`}><h2 className={eyebrow}>{t.work}</h2><div className="grid gap-[18px]">{cards}</div></section>
+    return <section id="work" className={`${section} relative bg-panel`}><Plate label={t.work} bg="bg-panel" /><h2 className={eyebrow}>{t.work}</h2><div className="grid gap-[18px]">{cards}</div></section>
   }
   return (
     <section id="work" className="bg-panel" ref={ref} style={{ height: `calc(100vh + ${dist}px)` }}>
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
+        <Plate label={t.work} bg="bg-panel" />
         <motion.div className="flex w-max items-stretch gap-[22px] px-gut pt-[70px] pb-5" ref={track} style={{ x }}>
           <div className="flex w-[33vw] min-w-[340px] flex-col justify-center pr-5">
             <h2 className={eyebrow}>{t.work}</h2>
