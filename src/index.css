@@ -69,3 +69,15 @@
 @utility chess {
   background: repeating-conic-gradient(var(--color-royal) 0 25%, transparent 0 50%) 0 0 / 10px 10px;
 }
+
+/* Back-rank mate loop in the contact footer (ChessMate.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  .chessmate .cm-rook { animation: cm-rook 9s ease-in-out infinite; }
+  .chessmate .cm-flash { animation: cm-flash 9s infinite; }
+  .chessmate .cm-tip { transform-box: fill-box; transform-origin: 50% 100%; animation: cm-tip 9s infinite; }
+  .chessmate .cm-mate { animation: cm-mate 9s infinite; }
+}
+@keyframes cm-rook { 0%, 15% { transform: translateY(0); opacity: 1 } 35%, 92% { transform: translateY(-196px); opacity: 1 } 96% { transform: translateY(-196px); opacity: 0 } 97% { transform: translateY(0); opacity: 0 } 100% { transform: translateY(0); opacity: 1 } }
+@keyframes cm-flash { 0%, 36% { opacity: 0 } 40%, 92% { opacity: .65 } 96%, 100% { opacity: 0 } }
+@keyframes cm-tip { 0%, 44% { transform: rotate(0) } 52%, 92% { transform: rotate(85deg) } 96%, 100% { transform: rotate(0) } }
+@keyframes cm-mate { 0%, 52% { opacity: 0 } 58%, 92% { opacity: 1 } 96%, 100% { opacity: 0 } }

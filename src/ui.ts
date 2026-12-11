@@ -1,6 +1,6 @@
 // Tailwind class groups shared by several sections.
 export const section = 'px-gut py-[clamp(90px,14vh,170px)]'
-export const eyebrow = 'mb-[30px] font-mono text-[13px] font-medium tracking-[.08em] text-accent-text uppercase'
+export const eyebrow = "mb-[30px] font-mono before:mr-2.5 before:text-royal before:content-['♜'] dark:before:text-gold text-[13px] font-medium tracking-[.08em] text-accent-text uppercase"
 export const cta = 'flex flex-wrap items-center gap-2.5'
 
 const button = 'inline-block rounded-full border font-semibold whitespace-nowrap transition-colors duration-200'
