@@ -23,11 +23,18 @@
   --spacing-gut: clamp(20px, 4vw, 64px);
   --breakpoint-md: 56.25rem;
   --animate-ring: ring 2s infinite;
+  --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-strip: strip 1.6s linear infinite;
+  --animate-scan: scan 7s ease-in-out infinite;
 
   @keyframes ring {
     from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent); }
     to { box-shadow: 0 0 0 10px transparent; }
   }
+  @keyframes blink { 50% { opacity: 0; } }
+  /* moves the chess strip by one tile, so the loop is seamless */
+  @keyframes strip { to { background-position: 10px 0; } }
+  @keyframes scan { from { top: 4%; opacity: 0; } 15%, 85% { opacity: 1; } to { top: 96%; opacity: 0; } }
 }
 
 @layer base {

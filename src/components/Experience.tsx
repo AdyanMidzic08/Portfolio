@@ -2,13 +2,15 @@ import { useRef } from 'react'
 import { motion, useScroll } from 'motion/react'
 import { ease, useLang } from '../lib'
 import { eyebrow, section } from '../ui'
+import Plate from './Plate'
 
 export default function Experience() {
   const { t } = useLang()
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 60%'] })
   return (
-    <section id="experience" className={section}>
+    <section id="experience" className={`${section} relative`}>
+      <Plate label={t.experience} />
       <h2 className={eyebrow}>{t.experience}</h2>
       <div className="relative grid gap-[70px] border-l border-line pl-[clamp(28px,6vw,90px)]" ref={ref}>
         <motion.i className="absolute top-0 bottom-0 -left-0.5 w-[3px] origin-top bg-accent" style={{ scaleY: scrollYProgress }} />
