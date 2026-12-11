@@ -1,8 +1,8 @@
 import type { IconType } from 'react-icons'
 import { FaJava } from 'react-icons/fa'
 import {
-  SiDocker, SiExpress, SiFigma, SiGit, SiJavascript, SiMongodb, SiMysql, SiNextdotjs,
-  SiNodedotjs, SiPhp, SiReact, SiTailwindcss, SiTypescript, SiVuedotjs,
+  SiAsciidoctor, SiCss, SiDocker, SiExpress, SiFigma, SiGit, SiGnubash, SiGo, SiHtml5, SiJavascript, SiMongodb,
+  SiMysql, SiNextdotjs, SiNodedotjs, SiPhp, SiPostgresql, SiPython, SiReact, SiTailwindcss, SiTypescript, SiVuedotjs,
 } from 'react-icons/si'
 
 export const USER = 'AdyanMidzic08'
@@ -21,9 +21,16 @@ export const TECH: Record<string, IconType> = {
   Express: SiExpress,
   'Tailwind CSS': SiTailwindcss,
   Java: FaJava,
+  Go: SiGo,
   PHP: SiPhp,
+  Python: SiPython,
+  Shell: SiGnubash,
+  HTML: SiHtml5,
+  CSS: SiCss,
+  AsciiDoc: SiAsciidoctor,
   MySQL: SiMysql,
   MongoDB: SiMongodb,
+  PostgreSQL: SiPostgresql,
   Docker: SiDocker,
   Git: SiGit,
   Figma: SiFigma,
@@ -32,8 +39,10 @@ export const TECH: Record<string, IconType> = {
 // Repos that never appear under "Selected work". Forks and repos without a description are skipped automatically.
 export const HIDDEN_REPOS = [USER, 'Listen', 'FirstVueApp']
 export const MAX_PROJECTS = 6
+// Show the second repo in the first one's place (the list itself is sorted by last push).
+export const SWAP: Record<string, string> = { '2627-3ahtim-itp-notes': 'Expense-Tracker' }
 
-// Project images, shown instead of the data panel on a card. Movies-API-TS and PDF-Converter use designed covers.
+// Project images. Movies-API-TS, PDF-Converter, adocslides and TableTap use designed covers; repos without one get a language cover.
 export const SHOTS: Record<string, string> = {
   Portfolio: 'assets/projects/portfolio.webp',
   'Expense-Tracker': 'assets/projects/expense-tracker.webp',
@@ -43,6 +52,11 @@ export const SHOTS: Record<string, string> = {
   'Docker-Starter': 'assets/projects/docker-starter.webp',
   'Movies-API-TS': 'assets/projects/movies-api.webp',
   'PDF-Converter': 'assets/projects/pdf-converter.webp',
+  Timemanager: 'assets/projects/timemanager.webp',
+  'ERD-Design-In-Browser': 'assets/projects/erd-designer.webp',
+  '2627-3ahtim-itp-notes': 'assets/projects/itp-notes.webp',
+  adocslides: 'assets/projects/adocslides.webp',
+  TableTap: 'assets/projects/tabletap.webp',
 }
 
 // GitHub only reports one main language per repo, so the full stack is listed here.
@@ -51,6 +65,12 @@ export const STACKS: Record<string, string[]> = {
   'Expense-Tracker': ['Next.js', 'Express', 'MySQL', 'Docker'],
   'Live-Dashboard': ['React', 'TypeScript', 'Express'],
   'Docker-Starter': ['Docker', 'Node.js', 'Express'],
+  Timemanager: ['Go', 'Vue', 'TypeScript', 'PostgreSQL', 'Docker'],
+  'ERD-Design-In-Browser': ['JavaScript', 'HTML', 'CSS'],
+  '2627-3ahtim-itp-notes': ['AsciiDoc', 'Shell'],
+  adocslides: ['Go', 'AsciiDoc', 'Docker'],
+  TableTap: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Express', 'MySQL'],
+  portKiller: ['Go'],
 }
 
 const fallback = (name: string, description: string, language: string) =>
